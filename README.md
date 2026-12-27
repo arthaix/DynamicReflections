@@ -1,12 +1,34 @@
 # Dynamic Reflections
 
-Real-time reflections for **Cities: Skylines II**. A shop window can show the interior and reflect the building across the street, even when that building is behind the camera. Along the waterfront, reflections follow the waves and the riverbed stays visible in the shallows.
+Real-time reflections and camera controls for architectural photography in **Cities: Skylines II**.
 
 [Paradox Mods](https://mods.paradoxplaza.com/mods/174459/Windows) | [User guide](GUIDE.md) | [License](LICENSE)
 
-## Getting started
+## A note from the author
 
-Open a city and press **Ctrl+Shift+X**. Use the panel to tune windows, clear glass, water and vehicle paint independently. Drag the title bar to move the window or the lower-right corner to resize it. The panel follows the game's language.
+I made Dynamic Reflections for the architectural shots I take in Cities: Skylines II. In a close-up of a glass façade, the building I want to see reflected in the windows is often the one right behind the camera. On models with separate glass submeshes, I also wanted to be able to see the interior through the reflection of the street.
+
+This is a test build. The mod is quite demanding on the GPU and uses a lot of video memory. I’d recommend turning the effects on just for the shot. I’ve only tested the mod on my own high-end PC, so I can’t say how well it’ll run on a mid-range system. I wouldn’t recommend it for low-end PCs.
+
+Use the mod at your own risk. Please save your city before trying it and save often. Visual glitches and more serious bugs are both possible. If something goes wrong, email me at [contact@arthaix.com](mailto:contact@arthaix.com) with a short description of what happened, your GPU model and a screenshot if possible. That helps me track down the cause and work on a fix.
+
+## Reflections
+
+The mod renders the city in six directions around the camera, so buildings stay visible in reflections even when they’re out of frame. The window settings control the strength and distortion of the reflections. Glass submeshes have a separate transparency setting. A river reflects the opposite bank, with the riverbed still visible in the shallows. As a car drives down the street, the buildings it passes are reflected in the clear coat.
+
+The six views update one at a time. When the camera moves quickly, it can take a moment for the reflections to catch up. Turning off “Auto offscreen reflections” reduces GPU load.
+
+## Setting up a shot
+
+**Ctrl+Shift+X** opens the mod panel. If the façade is in shadow, you can move the sun around to light it without changing the time of day. Lowering the sun lengthens the shadows. Rotating the polarizer reduces glare on glass submeshes. If you tilt the camera up to get the whole building in the shot, **N** keeps the vertical lines parallel.
+
+**Alt+F11** toggles screenshot mode. Hold the camera still for a moment to let the reflections in the glass sharpen, then press **Ctrl+Shift+X** again to hide the panel and grid before taking the shot. **Ctrl+Shift+C** switches off the reflections without affecting the sun controls or vertical correction.
+
+Leave a little space around the roofline when using vertical correction. The edges of the frame are cropped to keep the building upright.
+
+## Panel and shortcuts
+
+Open a city and press **Ctrl+Shift+X** to bring up the panel. Windows, glass submeshes, water and vehicle paint each have their own settings. Drag the title bar to move the panel or the lower-right corner to resize it. The panel follows the game's language.
 
 | Default shortcut | Action |
 | --- | --- |
@@ -17,17 +39,11 @@ Open a city and press **Ctrl+Shift+X**. Use the panel to tune windows, clear gla
 | Alt+F8 | Capture an additional reflection view |
 | Alt+F10 | Cycle through the scene, material mask and reflection sources |
 
-All six shortcuts can be reassigned in the game settings under **Dynamic Reflections**. Manual sun control and vertical correction work independently of the reflection switch.
-
-## Architectural photography
-
-Rotate the sun to move a shadow across a façade without changing the simulation time. Tilt the camera up, press **N** to keep building edges parallel, then use the polarizer to reduce glare. Leave a little space around the roofline for the correction crop.
-
-Screenshot mode spends more GPU time on reflections. Hold the camera still while the glass accumulates detail. Hide the panel and grid before using your usual screenshot key.
+All six shortcuts can be reassigned in the game settings under **Dynamic Reflections**.
 
 ## How it works
 
-The renderer combines the visible frame with six views of the surrounding city. Those views refresh one at a time, so fast camera movement can leave a reflection briefly out of date. Geometry hidden from every view cannot appear in the reflection.
+The renderer combines the visible frame with six views of the surrounding city. Geometry hidden from every view cannot appear in the reflection. Screenshot mode uses more GPU time to refine the reflections in the glass.
 
 Glass and vehicle paint use separate material masks. The vehicle pass targets glossy surfaces on models tagged as vehicles. The water pass uses the game's wave normals and depth data without changing water simulation.
 
