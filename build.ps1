@@ -60,7 +60,7 @@ $fx="$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319"
 $desktop=@('/nologo','/nostdlib+',"/reference:$fx\mscorlib.dll","/reference:$fx\System.dll","/reference:$fx\System.Core.dll","/reference:$fx\System.Drawing.dll",'/codepage:65001','/optimize+')
 $refs+=@('UnityEngine.TextRenderingModule','UnityEngine.ImageConversionModule','Colossal.Localization')
 $argsList=$refs | ForEach-Object { "/reference:$managed\$_.dll" }
-& dotnet $csc /nologo /nostdlib+ /codepage:65001 /resource:src\Panel.tsv,Panel.tsv /target:library /deterministic+ /langversion:latest /optimize+ "/out:$out\ArthaixGlass.dll" $argsList $analyzers src\Mod.cs src\KeyBindings.cs src\Native.cs src\Panel.cs src\Localization.cs src\SuitePanel.cs src\Perspective.cs src\Windows.cs src\Water.cs src\Options.cs src\SunAngles.cs src\Surround.cs src\SunControl.cs
+& dotnet $csc /nologo /nostdlib+ /codepage:65001 /resource:src\Panel.tsv,Panel.tsv /target:library /deterministic+ /langversion:latest /optimize+ "/out:$out\ArthaixGlass.dll" $argsList $analyzers src\Lifecycle.cs src\Mod.cs src\KeyBindings.cs src\Native.cs src\Panel.cs src\Localization.cs src\SuitePanel.cs src\Perspective.cs src\Windows.cs src\Water.cs src\Options.cs src\SunAngles.cs src\Surround.cs src\SunControl.cs
 if ($LASTEXITCODE) {throw 'Managed build failed'}
 if($UnityModProject){
     $postArgs=@('PostProcess',"$out\ArthaixGlass.dll",'-u',$UnityModProject)
@@ -81,13 +81,19 @@ if($Test){
         if(!$mod -or !$ctor -or ($ctor.Body.Instructions | Where-Object { $_.OpCode.Name -eq 'stfld' })){
             throw 'IMod must initialize instance fields in OnLoad'
         }
-        $load=$mod.Methods | Where-Object Name -eq 'OnLoad'
-        $il=($load.Body.Instructions | ForEach-Object {$_.ToString()}) -join [char]10
-        if($il -notmatch '(?s)newobj [^\n]*Shortcuts::\.ctor.*stfld [^\n]*Mod::shortcuts.*callvirt [^\n]*Shortcuts::Register'){
-            throw 'IMod must create shortcuts before registration'
+        if($mod.Methods | Where-Object Name -eq '.cctor'){throw 'IMod cannot have a static initializer'}
+        foreach($entry in 'OnLoad','OnDispose'){
+            $method=$mod.Methods | Where-Object Name -eq $entry
+            if(!$method -or !($method.Body.ExceptionHandlers | Where-Object {
+                $_.CatchType.FullName -eq 'System.Exception' -and $_.TryStart.Offset -eq 0
+            })){throw "IMod.$entry must guard its entire entry point"}
         }
         Write-Output 'PASS constructor-free mod initialization'
     }finally{$module.Dispose()}
+    & dotnet $csc $desktop /out:obj\LifecycleTest.exe src\Lifecycle.cs src\LifecycleTest.cs
+    if($LASTEXITCODE){throw 'Lifecycle tests failed to compile'}
+    & .\obj\LifecycleTest.exe
+    if($LASTEXITCODE){throw 'Lifecycle isolation tests failed'}
     & dotnet $csc $desktop /resource:src\Panel.tsv,Panel.tsv /out:obj\PanelTest.exe src\PanelTest.cs src\SuitePanel.cs src\Options.cs src\SunAngles.cs src\Localization.cs
     if($LASTEXITCODE){throw 'Panel tests failed to compile'}
     & .\obj\PanelTest.exe | Tee-Object -FilePath "$build\panel.log"

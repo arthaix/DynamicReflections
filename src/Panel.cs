@@ -18,7 +18,11 @@ internal sealed partial class Driver {
         mouseGuard?.Dispose();mouseGuard=null;
         resizing=false;
     }
-    void OnDisable(){sun.Release();ReleaseInput();}
+    void ReleaseControls(){
+        try{sun.Release();}catch(Exception e){Mod.Log.Failure("Sun cleanup",e);}
+        try{ReleaseInput();}catch(Exception e){Mod.Log.Failure("Input cleanup",e);}
+    }
+    void OnDisable()=>ReleaseControls();
     void GuardInput(){
         if(!panel || !Application.isFocused){ReleaseInput();return;}
         var manager=InputManager.instance;

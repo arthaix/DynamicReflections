@@ -7,10 +7,8 @@ using Game.SceneFlow;
 using Game.Rendering;
 using Unity.Entities;
 using UnityEngine;
-using Colossal.Logging;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.HighDefinition;
-using Object=UnityEngine.Object;
 
 [assembly: System.Reflection.AssemblyVersion(ArthaixGlass.ModInfo.Version+".0")]
 [assembly: System.Reflection.AssemblyFileVersion(ArthaixGlass.ModInfo.Version+".0")]
@@ -19,44 +17,16 @@ using Object=UnityEngine.Object;
 [assembly: System.Reflection.AssemblyInformationalVersion(ArthaixGlass.ModInfo.Version)]
 
 namespace ArthaixGlass {
-public sealed class Mod : IMod {
-    internal static readonly ILog Log=LogManager.GetLogger("DynamicReflections").SetShowsErrorsInUI(false);
-    GameObject root;
-    Shortcuts shortcuts;
-    public void OnLoad(UpdateSystem updateSystem) {
-        try {
-            if(SystemInfo.graphicsDeviceType!=GraphicsDeviceType.Direct3D11 || IntPtr.Size!=8)
-                throw new NotSupportedException("Windows x64 and D3D11 required");
-            if(!GameManager.instance.modManager.TryGetExecutableAsset(this,out var asset))
-                throw new IOException("Cannot resolve local mod path");
-            Native.Load(Path.Combine(Path.GetDirectoryName(asset.path),"GlassD3D11.bin"));
-            // The game creates IMod instances without running their constructors.
-            shortcuts=new Shortcuts();
-            shortcuts.Register(this);
-            root=new GameObject(ModInfo.Name);
-            Object.DontDestroyOnLoad(root);
-            root.AddComponent<Driver>().shortcuts=shortcuts;
-            SunControl.Register(updateSystem);
-            Log.Info("Loaded "+ModInfo.Name+" "+ModInfo.Version);
-        }catch(Exception e){
-            Log.Warn("Startup failed: "+e);
-            OnDispose();
-        }
-    }
-    public void OnDispose(){
-        var current=root;
-        var bindings=shortcuts;
-        root=null;
-        shortcuts=null;
-        try{
-            if(!ReferenceEquals(current,null) && current){current.SetActive(false);Object.Destroy(current);}
-        }catch(Exception e){Log.Warn("Driver cleanup failed: "+e);}
-        try{bindings?.Dispose();}
-        catch(Exception e){Log.Warn("Shortcut cleanup failed: "+e);}
-    }
-}
 internal sealed partial class Driver : MonoBehaviour {
-    internal Shortcuts shortcuts;
+    Shortcuts shortcuts;
+    bool initialized;
+    internal static void LoadRenderer(IMod owner){
+        if(SystemInfo.graphicsDeviceType!=GraphicsDeviceType.Direct3D11 || IntPtr.Size!=8)
+            throw new NotSupportedException("Windows x64 and D3D11 required");
+        if(!GameManager.instance.modManager.TryGetExecutableAsset(owner,out var asset))
+            throw new IOException("Cannot resolve local mod path");
+        Native.Load(Path.Combine(Path.GetDirectoryName(asset.path),"GlassD3D11.bin"));
+    }
     public Options prefs=new Options();
     public int command;
     public readonly SurroundCamera surround=new SurroundCamera();
@@ -132,7 +102,10 @@ internal sealed partial class Driver : MonoBehaviour {
     }
     void OnApplicationQuit()=>SaveNow();
     void OnApplicationFocus(bool focused){if(!focused)SaveNow();}
-    void Awake(){
+    // Unity can swallow exceptions raised by Awake. Initialize synchronously
+    // under the session guard so a partial setup always tears down its root.
+    internal void Initialize(Shortcuts bindings){
+        shortcuts=bindings;
         settingsFile=Path.Combine(Application.persistentDataPath,"ModsData","ArthaixGlass","settings.ini");
         try{
             prefs=Options.Load(settingsFile,out bool recovered);
@@ -150,6 +123,7 @@ internal sealed partial class Driver : MonoBehaviour {
         surfaceVolume=CreateVolume("Water and Gls background",CustomPassInjectionPoint.BeforeTransparent,surfacePass);
         lensVolume=CreateVolume("Architectural perspective",CustomPassInjectionPoint.AfterPostProcess,new PerspectivePass());
         volume=CreateVolume("Glass",CustomPassInjectionPoint.BeforePostProcess,new WindowPass{owner=this});
+        initialized=true;
     }
     CustomPassVolume CreateVolume(string label,CustomPassInjectionPoint point,CustomPass pass){
         var child=new GameObject("Arthaix "+label);
@@ -233,14 +207,21 @@ internal sealed partial class Driver : MonoBehaviour {
         }
         vehicleCount=transparentCount=0;originals.Clear();gls.Clear();nextScan=0;
     }
+    void StopEffects(){
+        try{Configure(null);}catch(Exception e){Mod.Log.Failure("Pass cleanup",e);}
+        try{Restore();}catch(Exception e){Mod.Log.Failure("Material cleanup",e);}
+        try{Native.Reset();}catch(Exception e){Mod.Log.Failure("Renderer cleanup",e);}
+    }
     void OnDestroy(){
-        sun.Release();Configure(null);SaveNow();
-        ReleaseInput();
-        skin.Dispose();
-        Restore();
-        Native.Reset();
+        if(!initialized)return;
+        initialized=false;
+        ReleaseControls();
+        StopEffects();
+        try{SaveNow();}catch(Exception e){Mod.Log.Failure("Saving settings",e);}
+        try{skin.Dispose();}catch(Exception e){Mod.Log.Failure("Panel cleanup",e);}
     }
     void LateUpdate(){
+        if(!initialized)return;
         try{
             var gm=GameManager.instance;
             var world=World.DefaultGameObjectInjectionWorld;
@@ -291,7 +272,9 @@ internal sealed partial class Driver : MonoBehaviour {
                 }
             }
         }catch(Exception e){
-            Mod.Log.Warn("Stopped: "+e);enabled=false;Configure(null);Restore();Native.Reset();
+            Mod.Log.Failure("Frame update",e);
+            enabled=false;
+            StopEffects();
         }
     }
 }

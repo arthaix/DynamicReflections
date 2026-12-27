@@ -33,8 +33,9 @@ internal sealed class SunControl {
     }
     public static void Enforce(World world){
         var control=locked;
-        if(control==null || world==null || !world.IsCreated)return;
+        if(control==null)return;
         try{
+            if(world==null || !world.IsCreated)return;
             var system=control.owner;
             if(system==null || system.World!=world)return;
             control.WriteOverride(system);
@@ -68,13 +69,14 @@ internal sealed class SunControl {
         }catch(Exception e){Warn(e);}
     }
     void Warn(Exception e){
-        if(!warned)Mod.Log.Warn("Sun direction: "+e.Message);
+        if(!warned)Mod.Log.Failure("Sun direction",e);
         warned=true;
     }
     public bool Release(){
         if(locked==this){
-            RenderPipelineManager.beginCameraRendering-=BeforeCamera;
             locked=null;
+            try{RenderPipelineManager.beginCameraRendering-=BeforeCamera;}
+            catch(Exception e){Warn(e);}
         }
         var system=owner;owner=null;
         if(system==null)return false;

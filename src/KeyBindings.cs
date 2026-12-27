@@ -51,6 +51,13 @@ internal sealed class BindingText : IDictionarySource {
         locale.Select(code);
     }
     public IEnumerable<KeyValuePair<string,string>> ReadEntries(IList<IDictionaryEntryError> errors,Dictionary<string,int> counts){
+        try{return BuildEntries();}
+        catch(Exception e){
+            Mod.Log.Failure("Shortcut localization",e);
+            return Array.Empty<KeyValuePair<string,string>>();
+        }
+    }
+    Dictionary<string,string> BuildEntries(){
         var entries=new Dictionary<string,string>{
             [settings.GetSettingsLocaleID()]=ModInfo.Name,
             [settings.GetBindingMapLocaleID()]=ModInfo.Name,
@@ -79,8 +86,8 @@ internal sealed class Shortcuts : IDisposable {
         var manager=GameManager.instance.localizationManager;
         foreach(string code in Locale.Codes){
             var text=new BindingText(settings,code);
-            manager.AddSource(code,text);
             translations.Add(code,text);
+            manager.AddSource(code,text);
         }
         settings.RegisterKeyBindings();
         AssetDatabase.global.LoadSettings("DynamicReflections",settings,defaults);
@@ -119,13 +126,23 @@ internal sealed class Shortcuts : IDisposable {
         }
     }
     public void Dispose(){
-        foreach(var action in actions)if(action!=null)action.shouldBeEnabled=false;
-        if(settings==null)return;
-        settings.UnregisterInOptionsUI();
-        var gm=GameManager.instance;
-        if(gm)foreach(var entry in translations)gm.localizationManager?.RemoveSource(entry.Key,entry.Value);
-        translations.Clear();
+        var current=settings;
         settings=null;
+        for(int i=0;i<actions.Length;i++){
+            var action=actions[i];
+            actions[i]=null;
+            try{if(action!=null)action.shouldBeEnabled=false;}
+            catch(Exception e){Mod.Log.Failure("Shortcut deactivation",e);}
+        }
+        try{current?.UnregisterInOptionsUI();}
+        catch(Exception e){Mod.Log.Failure("Settings cleanup",e);}
+        foreach(var entry in translations){
+            try{
+                var gm=GameManager.instance;
+                if(gm)gm.localizationManager?.RemoveSource(entry.Key,entry.Value);
+            }catch(Exception e){Mod.Log.Failure("Translation cleanup",e);}
+        }
+        translations.Clear();
     }
 }
 }

@@ -40,17 +40,18 @@ Use PowerShell with a .NET SDK, Visual Studio 2022 C++ tools, a Windows SDK with
 .\obj\Test.exe hardware
 ```
 
-The first command builds the shaders, native renderer and managed mod, and runs software D3D11 tests plus offline UI checks. The offline panel test checks control bounds, input, and resize limits across all locales. It cannot verify font rendering or shadows in Unity. Build output goes to `Mods/ArthaixGlass`. The repository excludes game files and compiled binaries.
+The first command builds the shaders, native renderer and managed mod, and runs software D3D11, lifecycle and offline UI tests. The lifecycle test injects startup and cleanup failures at simulated game boundaries. It checks that the next mod can load and that stale callbacks cannot restart a disposed session. The offline panel test checks control bounds, input, and resize limits across all locales. It cannot verify font rendering or shadows in Unity. Build output goes to `Mods/ArthaixGlass`. The repository excludes game files and compiled binaries.
 
 When the official Unity mod project is configured, the build uses its Entities generators and runs the game's ModPostProcessor for Windows. Without that project, the build uses the installed game assemblies directly. The current sun system uses managed callbacks and no generated queries or Burst jobs.
 
-A normal clone only builds locally. The maintainer's workspace uses the local Git setting `dynamicreflections.syncScript` to run a release script after the software, hardware and panel tests pass. Use `-NoSync` to build without deploying from that workspace.
+A normal clone only builds locally. The maintainer's workspace uses the local Git setting `dynamicreflections.syncScript` to run a release script after the software, hardware, lifecycle and panel tests pass. Use `-NoSync` to build without deploying from that workspace.
 
 ## Renderer
 
 | Source | Responsibility |
 | --- | --- |
-| `Mod.cs`, `Options.cs` | Game lifecycle, material registration and saved preferences |
+| `Lifecycle.cs`, `LifecycleTest.cs` | Deferred startup, isolated shutdown and failure tests |
+| `Mod.cs`, `Options.cs` | Renderer initialization, material registration and saved preferences |
 | `KeyBindings.cs` | Game action registration, localization and shortcut labels |
 | `Panel.cs`, `SuitePanel.cs` | Unity drawing and input, shared layout and control logic |
 | `SunControl.cs`, `SunAngles.cs` | Direction override, restoration and world-space angle conversion |
