@@ -1,0 +1,15 @@
+/obj/
+/Mods/
+/outputs/
+.vs/
+*.user
+*.log
+settings.ini*
+*.zip
+
+# Local authoring files and machine-specific deployment state
+/AGENTS.md
+/GUIDE.ru.md
+*.local.ps1
+*.bak
+*.tmp

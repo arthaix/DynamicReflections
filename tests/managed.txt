@@ -1,0 +1,24 @@
+PASS native interface and packet
+PASS managed types
+PASS migration from 0.2.0 with screenshot off
+PASS first press selects 500, unlimited, beauty and keeps other options
+PASS latched state survives restart, ordinary values retained
+PASS second press restores prior settings byte-for-byte
+PASS off state survives restart
+PASS 100 repeated toggles without drift
+PASS auto, accumulation, wave and sky preferences
+PASS perspective and grid flags retained
+PASS migration leaves new effects off
+PASS CPL and all vehicle settings persist alongside screenshot mode
+PASS switching both effects off and on preserves all controls
+PASS new optics controls clamp at bounds
+PASS strict vehicle layer, shader and render queue checks
+PASS existing settings open in Russian
+PASS all installed locale IDs match, all 12 and auto round-trip with scale and tab
+PASS decimal separator follows selected UI language
+PASS custom artwork embedded in production DLL
+PASS verified 0.2 upgrade, backup, preservation of preferences and repeated install
+PASS verified 0.3 upgrade, backup, preservation of preferences and repeated install
+PASS verified 0.4 upgrade, backup, preservation of preferences and repeated install
+PASS verified 0.5 upgrade, backup, preservation of preferences and repeated install
+PASS verified 0.6 upgrade, backup, preservation of preferences and repeated install

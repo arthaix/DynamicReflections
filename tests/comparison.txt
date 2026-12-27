@@ -1,0 +1,14 @@
+0.7.0 | D3D11 hardware | linear HDR values before tonemapping
+All fixtures use synthetic textures. Each pair compares controls in this build.
+pixel 0.0266 0.0266 1.5313 alpha 0.6700  pixel 0.1862 0.0266 1.5313 alpha 0.6700  MEASURE transmitted window contrast 0.26601
+pixel 0.9219 0.0538 0.0538 alpha 1.0000  MEASURE silhouette red 0.92194 blue 0.05382
+pixel 0.0569 0.0569 0.9413 alpha 0.6700  pixel 0.0569 0.0569 0.9413 alpha 0.6700  PASS CPL zero strength is identical to off
+pixel 0.0957 0.0957 0.1832 alpha 0.6700  pixel 0.0610 0.0610 0.8609 alpha 0.6700  PASS CPL rotation changes window reflection only
+pixel 0.0957 0.0957 0.1832 alpha 0.6700  PASS CPL half turn repeats the same transmission
+pixel 0.0763 0.0763 0.5623 alpha 0.6700  PASS CPL strength interpolates in scene linear light
+pixel 0.0674 0.0674 0.7361 alpha 0.6700  pixel 0.0674 0.0674 0.7361 alpha 0.6700  PASS CPL stable head-on where reflection is visible
+pixel 0.0314 0.0314 1.4042 alpha 0.6700  pixel 0.0946 0.0946 0.2026 alpha 0.6700  PASS vehicle edge Fresnel boost
+pixel 0.0992 0.0992 0.1157 alpha 0.6700  pixel 0.0926 0.0926 0.2415 alpha 0.6700  PASS CPL rotates on the vehicle top coat
+pixel 0.8761 0.8761 1.0217 alpha 0.6700  pixel 0.0056 0.0056 0.1512 alpha 0.6700  PASS CPL suppresses glare over Gls without blurring the transmitted image
+pixel 0.2766 0.1813 0.0857 alpha 1.0000  pixel 0.2528 0.2052 0.0857 alpha 1.0000  PASS vehicle sharpness restores contrast of reflected stripes
+pixel 0.0521 0.0962 0.4849 alpha 0.6100  pixel 0.0569 0.1051 0.3459 alpha 0.6100  PASS CPL rotates on water, preserves alpha

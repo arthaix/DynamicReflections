@@ -1,0 +1,131 @@
+PASS production library
+PASS plugin packet size
+PASS automatic and progressive interfaces
+PASS D3D11 WARP
+pixel 0.0266 0.0266 1.5313 alpha 0.6700  pixel 0.1862 0.0266 1.5313 alpha 0.6700  MEASURE transmitted window contrast 0.26601
+PASS high gain retains window detail away from grazing incidence
+pixel 0.9219 0.0538 0.0538 alpha 1.0000  MEASURE silhouette red 0.92194 blue 0.05382
+PASS depth-aware reflection rejects sky beyond silhouette
+pixel 0.1000 0.1000 0.1000 alpha 0.6700  PASS RoadClip with no private glass writes no pixel
+pixel 0.1000 0.1000 0.1000 alpha 0.6700  PASS RoadClip with no private glass writes no pixel
+pixel 0.1000 0.1000 0.1000 alpha 0.6700  PASS RoadClip with no private glass writes no pixel
+pixel 0.1000 0.1000 0.1000 alpha 0.6700  PASS RoadClip with no private glass writes no pixel
+pixel 0.1000 0.1000 0.1000 alpha 0.6700  PASS RoadClip with no private glass writes no pixel
+pixel 0.1000 0.1000 0.1000 alpha 0.6700  PASS RoadClip with no private glass writes no pixel
+pixel 0.1000 0.1000 0.1000 alpha 0.6700  PASS RoadClip with no private glass writes no pixel
+pixel 0.1000 0.1000 0.1000 alpha 0.6700  PASS photo mode excludes RoadClip
+pixel 0.1000 0.1000 0.1000 alpha 0.6700  PASS missing mask fails closed
+pixel 0.1000 0.1000 0.1000 alpha 0.6700  PASS camera depth cannot stand in for private mask
+pixel 0.0200 1.0000 0.6500 alpha 0.6700  PASS private SG_Win over main RoadClip
+pixel 0.1000 0.1000 0.1000 alpha 0.6700  PASS polished vertical metal excluded
+pixel 0.1000 0.1000 0.1000 alpha 0.6700  PASS matte unchanged
+pixel 0.0671 0.0671 0.7406 alpha 0.6700  PASS sky Fresnel and alpha
+pixel 0.0569 0.0569 0.9413 alpha 0.6700  pixel 0.0569 0.0569 0.9413 alpha 0.6700  PASS CPL zero strength is identical to off
+pixel 0.0957 0.0957 0.1832 alpha 0.6700  pixel 0.0610 0.0610 0.8609 alpha 0.6700  PASS CPL rotation changes window reflection only
+pixel 0.0957 0.0957 0.1832 alpha 0.6700  PASS CPL half turn repeats the same transmission
+pixel 0.0763 0.0763 0.5623 alpha 0.6700  PASS CPL strength interpolates in scene linear light
+pixel 0.0674 0.0674 0.7361 alpha 0.6700  pixel 0.0674 0.0674 0.7361 alpha 0.6700  PASS CPL stable head-on where reflection is visible
+pixel 0.1000 0.1000 0.1000 alpha 0.6700  PASS vehicle threshold zero ignores untagged paint and camera road stencil
+pixel 0.1000 0.1000 0.1000 alpha 0.6700  PASS vehicle mask rejects main camera alias
+pixel 0.1000 0.1000 0.1000 alpha 0.6700  PASS vehicle mask missing fails closed
+pixel 0.0946 0.0946 0.2026 alpha 0.6700  PASS glossy vehicle works with glass off and Gls-only scope
+pixel 1.0000 0.5800 0.0400 alpha 0.6700  PASS gold vehicle mask
+pixel 0.1000 0.1000 0.1000 alpha 0.6700  PASS vehicle off leaves paint unchanged
+pixel 0.1000 0.1000 0.1000 alpha 0.6700  PASS vehicle matte trim below threshold unchanged
+pixel 0.0972 0.0972 0.1528 alpha 0.6700  PASS vehicle soft transition
+pixel 0.1000 0.1000 0.1000 alpha 0.6700  PASS vehicle hard cutoff
+pixel 0.0946 0.0946 0.2026 alpha 0.6700  PASS vehicle threshold admits less glossy material
+pixel 0.1000 0.1000 0.1000 alpha 0.6700  PASS vehicle reflectivity zero
+pixel 0.1000 0.1000 0.1000 alpha 0.6700  PASS vehicle sky mix independent
+pixel 0.0314 0.0314 1.4042 alpha 0.6700  pixel 0.0946 0.0946 0.2026 alpha 0.6700  PASS vehicle edge Fresnel boost
+pixel 0.0992 0.0992 0.1157 alpha 0.6700  pixel 0.0926 0.0926 0.2415 alpha 0.6700  PASS CPL rotates on the vehicle top coat
+pixel 0.1000 0.1000 0.1000 alpha 0.6700  PASS transparent surface in front blocks vehicle clear coat
+pixel 0.1000 0.1000 0.1000 alpha 0.6700  PASS transparent surface in front blocks vehicle clear coat
+pixel 0.1000 0.1000 0.1000 alpha 0.6700  PASS occluded body rejected
+pixel 0.0671 0.0671 0.7406 alpha 0.6700  PASS separate opaque pass retains original windows
+pixel 0.0888 0.0888 0.3176 alpha 0.6700  PASS front sky attenuation preserves partial reflection
+pixel 0.0131 0.0131 1.7940 alpha 0.6700  pixel 0.0131 0.0131 1.7940 alpha 0.6700  PASS grazing sky strength preserved
+pixel 0.8000 0.0800 1.0000 alpha 0.6700  PASS private Glf/Glm/Wim
+pixel 0.8000 0.0800 1.0000 alpha 0.6700  PASS private depth visible
+pixel 0.0779 0.0779 0.5140 alpha 0.6700  PASS transparent reconstructed normal
+pixel 0.8476 0.8476 1.0525 alpha 0.6700  pixel 0.0054 0.0054 0.2104 alpha 0.6700  PASS Gls one-pixel contrast with sky reflection
+pixel 0.8761 0.8761 1.0217 alpha 0.6700  pixel 0.0056 0.0056 0.1512 alpha 0.6700  PASS CPL suppresses glare over Gls without blurring the transmitted image
+pixel 0.8476 0.8476 1.0525 alpha 0.6700  pixel 0.0054 0.0054 0.2104 alpha 0.6700  PASS photo preserves one-pixel transmission and alpha
+pixel 0.9126 0.9126 0.9822 alpha 0.6700  pixel 0.6858 0.6858 0.7554 alpha 0.6700  pixel 0.6859 0.6859 0.7555 alpha 0.6700  PASS accumulation keeps the transmitted scene live
+pixel 1.0000 1.0000 1.0000 alpha 0.6700  pixel 0.0000 0.0000 0.0000 alpha 0.6700  PASS Gls pixel-identical full transmission
+pixel 0.1000 0.1000 0.1000 alpha 0.6700  PASS Gls clarity disabled
+pixel 0.1000 0.1000 0.1000 alpha 0.6700  PASS no fallback to camera stencil in Gls mode
+pixel 0.1000 0.1000 0.1000 alpha 0.6700  PASS Gls-only mode excludes SG_Win
+pixel 0.1000 0.1000 0.1000 alpha 0.6700  PASS Gls-only mode excludes other glass
+pixel 0.1000 0.1000 0.1000 alpha 0.6700  PASS occluded glass rejected
+pixel 0.1000 0.1000 0.1000 alpha 0.6700  PASS occluded window rejected
+pixel 0.9219 0.0538 0.0538 alpha 1.0000  PASS live SSR hit
+pixel 0.9219 0.0538 0.0538 alpha 1.0000  PASS unlimited live SSR with 320-step budget
+pixel 0.9219 0.0538 0.0538 alpha 1.0000  PASS unlimited live SSR with 500-step budget
+pixel 0.9219 0.0538 0.0538 alpha 1.0000  PASS photo maintains brightness on uniform reflection
+pixel 0.2766 0.1813 0.0857 alpha 1.0000  pixel 0.2528 0.2052 0.0857 alpha 1.0000  PASS vehicle sharpness restores contrast of reflected stripes
+pixel 0.2295 0.2285 0.0857 alpha 1.0000  pixel 0.2295 0.2285 0.0857 alpha 1.0000  PASS four fresh vehicle rays stay stable during glass accumulation
+pixel 0.6322 0.3621 0.0538 alpha 1.0000  pixel 0.4908 0.5124 0.0538 alpha 1.0000  pixel 0.4908 0.5124 0.0538 alpha 1.0000  PASS rotated four-ray pattern filters reflected one-pixel stripes
+PASS still capture is deterministic
+pixel 0.4908 0.5124 0.0538 alpha 1.0000  PASS first progressive frame uses four rays
+pixel 0.4323 0.5748 0.0538 alpha 1.0000  PASS additional subpixel samples change reflection
+pixel 0.4518 0.5540 0.0538 alpha 1.0000  PASS progressive ray counter
+pixel 0.4908 0.5124 0.0538 alpha 1.0000  PASS motion reset discards previous samples
+PASS history release
+pixel 0.6322 0.3621 0.0538 alpha 1.0000  PASS toggle off returns original rendering
+pixel 0.1000 0.1000 0.1000 alpha 1.0000  PASS short numeric range
+pixel 0.1000 0.1000 0.1000 alpha 1.0000  PASS 2 km window beyond 1200 m
+pixel 0.9219 0.0538 0.0538 alpha 1.0000  PASS 2 km window inside 18000 m
+pixel 0.9219 0.0538 0.0538 alpha 1.0000  PASS 2 km window without range cutoff
+pixel 0.9219 0.0538 0.0538 alpha 1.0000  PASS photo at two kilometres
+pixel 0.0000 2.0000 0.0000 alpha 1.0000  PASS opposite capture
+pixel 0.0674 0.7198 0.0674 alpha 0.6700  PASS offscreen saved geometry hit
+pixel 0.0674 0.7198 0.0674 alpha 0.6700  PASS saved view retained after photo mode
+pixel 0.0000 1.0000 0.0000 alpha 0.6700  PASS source debug
+pixel 0.0000 0.0000 0.0000 alpha 0.6700  PASS clear view
+pixel 0.0000 4.0000 0.0000 alpha 1.0000  PASS hidden rear camera writes one face without manual photo
+pixel 0.0674 0.7198 0.0674 alpha 0.6700  PASS offscreen hit, exposure normalized and geometry undimmed
+pixel 0.0674 0.7198 0.0674 alpha 0.6700  PASS automatic hit with screenshot accumulation
+pixel 0.1000 0.1000 0.1000 alpha 0.6700  PASS disable automatic reflections and history
+pixel 0.1000 0.1000 0.1000 alpha 0.6700  PASS ignore stale captures after camera jump
+pixel 0.1000 0.1000 0.1000 alpha 0.6700  PASS automatic reflections respect numeric range
+pixel 0.1000 0.1000 0.1000 alpha 0.6700  pixel 0.1000 0.1000 0.1000 alpha 0.6700  pixel 0.1000 0.1000 0.1000 alpha 0.6700  pixel 0.1000 0.1000 0.1000 alpha 0.6700  pixel 0.1000 0.1000 0.1000 alpha 0.6700  PASS six independent slices
+pixel 0.0674 0.7198 0.0674 alpha 0.6700  PASS other captures preserve rear view
+pixel 0.0674 0.7198 0.0674 alpha 0.6700  pixel 0.0674 0.7198 0.0674 alpha 0.6700  PASS sun change starts with live views and history
+PASS sun change invalidates history and all faces
+pixel 0.1000 0.1000 0.1000 alpha 0.6700  PASS previous sunlight is absent from the next reflection
+pixel 0.1000 0.1000 0.1000 alpha 0.6700  PASS surround resumes after sunlight changes
+pixel 0.1000 0.1000 0.1000 alpha 0.6700  PASS release surround resources
+PASS dedicated water shader export
+pixel 0.6843 0.0919 0.1339 alpha 0.6100  PASS river reflects the opposite facade with native alpha
+pixel 0.6843 0.0919 0.1339 alpha 0.6100  PASS water screenshot quality leaves glass history alone
+pixel 0.0800 0.1200 0.1800 alpha 0.6100  PASS start a glass accumulation before water
+pixel 0.6843 0.0919 0.1339 alpha 0.6100  PASS water does not reset or advance an existing accumulation
+pixel 0.0800 0.1200 0.1800 alpha 0.6100  PASS no water on opaque, glass, partial stencil or RoadClip
+pixel 0.0800 0.1200 0.1800 alpha 0.6100  PASS no water on opaque, glass, partial stencil or RoadClip
+pixel 0.0800 0.1200 0.1800 alpha 0.6100  PASS no water on opaque, glass, partial stencil or RoadClip
+pixel 0.0800 0.1200 0.1800 alpha 0.6100  PASS no water on opaque, glass, partial stencil or RoadClip
+pixel 0.0800 0.1200 0.1800 alpha 0.6100  PASS no water on opaque, glass, partial stencil or RoadClip
+pixel 0.0800 0.1200 0.1800 alpha 0.6100  PASS no water on opaque, glass, partial stencil or RoadClip
+pixel 0.0800 0.1200 0.1800 alpha 0.6100  PASS reject unchanged opaque depth
+pixel 0.0521 0.0962 0.4849 alpha 0.6100  PASS sky visible in deep water
+pixel 0.0521 0.0962 0.4849 alpha 0.6100  pixel 0.0569 0.1051 0.3459 alpha 0.6100  PASS CPL rotates on water, preserves alpha
+pixel 0.0614 0.1134 0.2146 alpha 0.6100  PASS sky fades toward overhead view
+pixel 0.2779 0.3167 0.3005 alpha 0.6100  PASS bottom visible through shallow water
+pixel 4.0000 4.0000 4.0000 alpha 0.6100  PASS preserve native sun and foam highlights
+pixel 4.0000 4.0000 4.0000 alpha 0.6100  PASS missing scene copy skips water safely
+PASS D24S8 + R11G11B10 Gls
+PASS D24S8 + half float Gls
+PASS architecture pass export
+pixel 0.5988 0.3300 0.2000 alpha 0.7200  pixel 0.5988 0.3300 0.2000 alpha 0.7200  PASS upright lines at opposite ends of the frame
+pixel 0.3107 0.3300 0.2000 alpha 0.7200  PASS perspective crop avoids black borders
+pixel 0.5988 0.3300 0.2000 alpha 0.7200  pixel 0.5988 0.3300 0.2000 alpha 0.7200  PASS upright lines at opposite ends of the frame
+pixel 0.3105 0.3300 0.2000 alpha 0.7200  PASS perspective crop avoids black borders
+pixel 0.5988 0.3300 0.2000 alpha 0.7200  pixel 0.5988 0.3300 0.2000 alpha 0.7200  PASS upright lines at opposite ends of the frame
+pixel 0.3105 0.3300 0.2000 alpha 0.7200  PASS perspective crop avoids black borders
+pixel 0.5988 0.3300 0.2000 alpha 0.7200  pixel 0.5988 0.3300 0.2000 alpha 0.7200  PASS upright lines at opposite ends of the frame
+pixel 0.3107 0.3300 0.2000 alpha 0.7200  PASS perspective crop avoids black borders
+pixel 0.5016 0.3300 0.2000 alpha 0.7200  PASS skip singular top-down correction
+PASS effects off preserves independent lens
+PASS perspective resources released
+PASS cleanup and D3D state restore
