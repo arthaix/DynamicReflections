@@ -7,7 +7,7 @@ using System.Reflection;
 namespace ArthaixGlass {
 internal static class ModInfo {
     public const string Name="Dynamic Reflections";
-    public const string Version="0.8.5";
+    public const string Version="0.8.6";
 }
 internal sealed class Options {
     public float panelScale=1f;

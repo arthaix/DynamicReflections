@@ -22,7 +22,7 @@ namespace ArthaixGlass {
 public sealed class Mod : IMod {
     internal static readonly ILog Log=LogManager.GetLogger("DynamicReflections").SetShowsErrorsInUI(false);
     GameObject root;
-    readonly Shortcuts shortcuts=new Shortcuts();
+    Shortcuts shortcuts;
     public void OnLoad(UpdateSystem updateSystem) {
         try {
             if(SystemInfo.graphicsDeviceType!=GraphicsDeviceType.Direct3D11 || IntPtr.Size!=8)
@@ -30,6 +30,8 @@ public sealed class Mod : IMod {
             if(!GameManager.instance.modManager.TryGetExecutableAsset(this,out var asset))
                 throw new IOException("Cannot resolve local mod path");
             Native.Load(Path.Combine(Path.GetDirectoryName(asset.path),"GlassD3D11.bin"));
+            // The game creates IMod instances without running their constructors.
+            shortcuts=new Shortcuts();
             shortcuts.Register(this);
             root=new GameObject(ModInfo.Name);
             Object.DontDestroyOnLoad(root);
@@ -42,8 +44,15 @@ public sealed class Mod : IMod {
         }
     }
     public void OnDispose(){
-        if(root){root.SetActive(false);Object.Destroy(root);root=null;}
-        shortcuts.Dispose();
+        var current=root;
+        var bindings=shortcuts;
+        root=null;
+        shortcuts=null;
+        try{
+            if(!ReferenceEquals(current,null) && current){current.SetActive(false);Object.Destroy(current);}
+        }catch(Exception e){Log.Warn("Driver cleanup failed: "+e);}
+        try{bindings?.Dispose();}
+        catch(Exception e){Log.Warn("Shortcut cleanup failed: "+e);}
     }
 }
 internal sealed partial class Driver : MonoBehaviour {

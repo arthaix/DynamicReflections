@@ -72,6 +72,22 @@ $assembly=[Reflection.AssemblyName]::GetAssemblyName("$out\ArthaixGlass.dll")
 if($assembly.Version -eq [Version]'0.0.0.0'){throw 'Missing mod assembly version'}
 Write-Output "Managed assembly $($assembly.Name) $($assembly.Version)"
 if($Test){
+    # ModManager uses GetUninitializedObject. Instance initializers are skipped.
+    $null=[Reflection.Assembly]::LoadFrom("$managed\Colossal.Mono.Cecil.dll")
+    $module=[Colossal.Mono.Cecil.AssemblyDefinition]::ReadAssembly("$out\ArthaixGlass.dll")
+    try{
+        $mod=$module.MainModule.GetType('ArthaixGlass.Mod')
+        $ctor=$mod.Methods | Where-Object Name -eq '.ctor'
+        if(!$mod -or !$ctor -or ($ctor.Body.Instructions | Where-Object { $_.OpCode.Name -eq 'stfld' })){
+            throw 'IMod must initialize instance fields in OnLoad'
+        }
+        $load=$mod.Methods | Where-Object Name -eq 'OnLoad'
+        $il=($load.Body.Instructions | ForEach-Object {$_.ToString()}) -join [char]10
+        if($il -notmatch '(?s)newobj [^\n]*Shortcuts::\.ctor.*stfld [^\n]*Mod::shortcuts.*callvirt [^\n]*Shortcuts::Register'){
+            throw 'IMod must create shortcuts before registration'
+        }
+        Write-Output 'PASS constructor-free mod initialization'
+    }finally{$module.Dispose()}
     & dotnet $csc $desktop /resource:src\Panel.tsv,Panel.tsv /out:obj\PanelTest.exe src\PanelTest.cs src\SuitePanel.cs src\Options.cs src\SunAngles.cs src\Localization.cs
     if($LASTEXITCODE){throw 'Panel tests failed to compile'}
     & .\obj\PanelTest.exe | Tee-Object -FilePath "$build\panel.log"
