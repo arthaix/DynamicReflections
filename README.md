@@ -82,6 +82,6 @@ A normal clone only builds locally. The maintainer's workspace uses the local Gi
 
 ## Support
 
-Contact: [contact@arthaix.com](mailto:contact@arthaix.com)
+Get in touch: [contact@arthaix.com](mailto:contact@arthaix.com)
 
 Copyright (c) 2026 Aleksei Usenko (arthaix). All rights reserved.
